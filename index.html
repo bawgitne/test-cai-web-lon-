@@ -24,7 +24,7 @@
               "primary": "#13ec6a",
               "background-light": "#f6f8f7",
               "background-dark": "#102217",
-              "card-dark": "#1a2e22", // Slightly lighter than background for cards
+              "card-dark": "#1a2e22",
             },
             fontFamily: {
               "display": ["Inter", "sans-serif"]
@@ -52,14 +52,18 @@
   <script type="importmap">
 {
   "imports": {
-    "react/": "https://aistudiocdn.com/react@^19.2.0/",
     "react": "https://aistudiocdn.com/react@^19.2.0",
-    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "vite": "https://aistudiocdn.com/vite@^7.2.4",
+    "@vitejs/plugin-react": "https://aistudiocdn.com/@vitejs/plugin-react@^5.1.1"
   }
 }
 </script>
 </head>
   <body>
     <div id="root"></div>
+    <!-- Added Entry Point for Vite -->
+    <script type="module" src="/index.tsx"></script>
   </body>
 </html>
