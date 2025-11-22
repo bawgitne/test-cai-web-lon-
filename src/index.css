@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .btn {
+    @apply px-4 py-2 rounded-full font-bold transition-colors duration-200 flex items-center justify-center gap-2;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-background-dark hover:brightness-110 shadow-lg shadow-primary/30;
+  }
+
+  .btn-secondary {
+    @apply bg-white/10 text-white hover:bg-white/20;
+  }
+
+  .btn-outline {
+    @apply border border-white/10 text-white hover:bg-white/5;
+  }
+
+  .card {
+    @apply bg-white/[0.03] border border-white/5 rounded-xl transition-all duration-300;
+  }
+
+  .card-hover {
+    @apply hover:bg-card-dark hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5;
+  }
+
+  .input {
+    @apply bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-white transition-colors w-full;
+  }
+
+  .icon-btn {
+    @apply p-2 rounded-full hover:bg-white/10 transition-colors text-white/70 hover:text-white flex items-center justify-center;
+  }
+
+  .badge {
+    @apply px-2 py-0.5 rounded text-xs font-medium;
+  }
+}
+
+/* Input focus state - dùng CSS thuần vì CSS variables không hỗ trợ opacity modifier */
+.input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 1px var(--color-primary);
+}
+
+/* Theme variables - Default Theme (Green) */
+:root,
+[data-theme="default"] {
+  --color-primary: #13ec6a;
+  --color-bg-dark: #102217;
+  --color-card-dark: #1a2e22;
+  --color-bg-light: #f6f8f7;
+}
+
+/* Demo Theme (Orange) - Màu từ tailwind.config.js demo section */
+[data-theme="demo"] {
+  --color-primary: #e67939ff;
+  --color-bg-dark: #221410ff;
+  --color-card-dark: #2e1e1aff;
+  --color-bg-light: #f8f7f6;
+}
+
+body {
+  background-color: var(--color-bg-dark);
+  @apply text-white font-display transition-colors duration-300;
+}
+
+/* Smooth transition cho mọi thay đổi theme */
+* {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+}
